@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Loan Connection">
+  <rect width="64" height="64" rx="14" fill="#052D4A"/>
+  <!-- Roofline over an open aperture: property, opened. -->
+  <path d="M14 30.5 32 16l18 14.5" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 33v15h24V33" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="28.5" y="38" width="7" height="10" rx="1.4" fill="#03A9E7"/>
+</svg>
