@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { HiArrowLongRight, HiOutlineCheckCircle, HiOutlineLockClosed } from "react-icons/hi2";
+import { FaWhatsapp } from "react-icons/fa6";
 import { Field, Select } from "@/components/ui/Field";
 import { NumberField } from "@/components/ui/NumberField";
 import { site } from "@/data/site";
@@ -102,10 +103,13 @@ export function EnquiryForm({ id = "enquiry-form" }: { id?: string }) {
           figure.
         </p>
         <a
-          href={site.contact.phoneHref}
-          className="mt-6 inline-block text-sm text-azure-600 underline-offset-4 hover:underline"
+          href={site.contact.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex items-center gap-2 text-sm text-azure-600 underline-offset-4 hover:underline"
         >
-          Prefer to speak now? {site.contact.phone}
+          <FaWhatsapp size={16} className="text-[#25D366]" />
+          Prefer to chat now? Message us on WhatsApp
         </a>
       </div>
     );

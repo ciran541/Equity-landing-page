@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { HiOutlinePhone } from "react-icons/hi2";
+import { FaWhatsapp } from "react-icons/fa6";
 import { site } from "@/data/site";
 import { cn } from "@/lib/cn";
 
@@ -43,12 +43,14 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <a
-            href={site.contact.phoneHref}
+            href={site.contact.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Message ${site.name} on WhatsApp`}
             className="flex h-11 items-center gap-2 rounded-full px-3 text-sm text-ink transition-colors duration-300 hover:bg-surface sm:px-4"
           >
-            <HiOutlinePhone size={17} />
+            <FaWhatsapp size={18} className="text-[#25D366]" />
             <span className="hidden sm:inline">{site.contact.phone}</span>
-            <span className="sr-only sm:hidden">Call {site.contact.phone}</span>
           </a>
           <a
             href="#enquire"

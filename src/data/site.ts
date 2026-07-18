@@ -17,6 +17,10 @@ export const site = {
   contact: {
     phone: "+65 8138 5611",
     phoneHref: "tel:+6581385611",
+    // Same number as WhatsApp. wa.me wants digits only, no "+" or spaces.
+    // The prefilled text drops the visitor straight into a started conversation.
+    whatsappHref:
+      "https://wa.me/6581385611?text=Hi%20TLC%2C%20I%27d%20like%20to%20ask%20about%20a%20home%20equity%20loan.",
     email: "hello@theloanconnection.com.sg",
     address: "1 Fullerton Rd, #02-01, Singapore 049213",
   },

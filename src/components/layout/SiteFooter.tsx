@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
+import { HiOutlinePhone } from "react-icons/hi2";
+import { FaWhatsapp } from "react-icons/fa6";
 import { site, nav } from "@/data/site";
 
 export function SiteFooter() {
@@ -30,10 +32,22 @@ export function SiteFooter() {
             <ul className="mt-6 space-y-3.5 text-sm">
               <li>
                 <a
-                  href={site.contact.phoneHref}
-                  className="inline-flex min-h-[2.75rem] items-center text-ink transition-colors duration-300 hover:text-azure-600 sm:min-h-0"
+                  href={site.contact.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[2.75rem] items-center gap-2 text-ink transition-colors duration-300 hover:text-azure-600 sm:min-h-0"
                 >
-                  {site.contact.phone}
+                  <FaWhatsapp size={16} className="text-[#25D366]" />
+                  WhatsApp · {site.contact.phone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={site.contact.phoneHref}
+                  className="inline-flex min-h-[2.75rem] items-center gap-2 text-ink transition-colors duration-300 hover:text-azure-600 sm:min-h-0"
+                >
+                  <HiOutlinePhone size={16} className="text-slateish" />
+                  Call · {site.contact.phone}
                 </a>
               </li>
               <li>
