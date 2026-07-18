@@ -58,19 +58,13 @@ export function HowItWorks() {
   return (
     <section id="process" className="bg-surface py-16 lg:py-section">
       <div className="shell">
-        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
-          <div>
-            <Eyebrow>How it works</Eyebrow>
-            <MaskLines
-              as="h2"
-              className="mt-5 font-display text-display-md font-light text-ink lg:text-display-lg"
-              lines={["From question", <em key="e" className="italic text-azure-600">to capital.</em>]}
-            />
-          </div>
-          <p className="max-w-prose text-base leading-relaxed text-slateish lg:pb-3 lg:text-lg">
-            Five steps, roughly four to six weeks, and one point of contact throughout. You will
-            never be handed to a queue or asked to re-explain your objective.
-          </p>
+        <div>
+          <Eyebrow>How it works</Eyebrow>
+          <MaskLines
+            as="h2"
+            className="mt-5 font-display text-display-md font-light text-ink lg:text-display-lg"
+            lines={["From question", <em key="e" className="italic text-azure-600">to capital.</em>]}
+          />
         </div>
 
         <div ref={ref} className="relative mt-10 lg:mt-24">
@@ -114,9 +108,11 @@ export function HowItWorks() {
                   <p className="mt-4 max-w-md text-base leading-relaxed text-slateish lg:inline-block">
                     {step.copy}
                   </p>
-                  <p className="mt-4 text-[0.6875rem] uppercase tracking-[0.16em] text-slateish/70">
-                    {step.meta}
-                  </p>
+                  {step.meta ? (
+                    <p className="mt-4 text-[0.6875rem] uppercase tracking-[0.16em] text-slateish/70">
+                      {step.meta}
+                    </p>
+                  ) : null}
                 </div>
               </li>
             ))}

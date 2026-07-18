@@ -8,7 +8,7 @@ import { MaskLines } from "@/components/ui/Reveal";
 import { ValueSlider } from "@/components/ui/ValueSlider";
 import { useCountUp } from "@/hooks/useCountUp";
 import { INDICATIVE_RATE, LTV_CAP, estimateEquity, monthlyRepayment, type PropertyKind } from "@/lib/equity";
-import { formatSGD } from "@/lib/format";
+import { formatSGD, formatPercent } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
 const propertyKinds: { id: PropertyKind; label: string }[] = [
@@ -17,7 +17,7 @@ const propertyKinds: { id: PropertyKind; label: string }[] = [
   { id: "hdb", label: "HDB flat" },
 ];
 
-const TENURE_YEARS = 20;
+const TENURE_YEARS = 35;
 
 /**
  * Scene 4. A wealth dashboard, not a form: three inputs, live output, and the
@@ -40,7 +40,10 @@ export function EquityCalculator() {
   const instalment = monthlyRepayment(result.availableEquity, INDICATIVE_RATE, TENURE_YEARS);
   const animatedInstalment = useCountUp(instalment, 0.8);
 
-  const barPct = result.borrowingBase > 0 ? (result.availableEquity / result.borrowingBase) * 100 : 0;
+  // Share of the property's own valuation that can be unlocked (not of the 75%
+  // borrowing base) — the figure a homeowner actually relates to. Rounded to one
+  // decimal for display (570k / 1.8m = 31.66% → 31.7%).
+  const unlockedPct = propertyValue > 0 ? (result.availableEquity / propertyValue) * 100 : 0;
 
   return (
     <section id="calculator" className="relative overflow-hidden bg-ink py-16 text-white lg:py-section">
@@ -63,9 +66,7 @@ export function EquityCalculator() {
             lines={["Three figures.", <em key="e" className="italic text-azure-400">One answer.</em>]}
           />
           <p className="mt-6 max-w-prose text-base leading-relaxed text-white/60 lg:mt-8 lg:text-lg">
-            Move the values to match your position. The result updates as you go — no form, no
-            email, no wait.
-          </p>
+            Move the values to match your position.</p>
         </div>
 
         {/* Result first on mobile: the answer should not sit below three sliders. */}
@@ -151,11 +152,11 @@ export function EquityCalculator() {
                   <div className="mt-8 h-1.5 w-full overflow-hidden rounded-full bg-surface">
                     <div
                       className="h-full rounded-full bg-gradient-to-r from-ink to-azure-500 transition-[width] duration-700 ease-calm"
-                      style={{ width: `${barPct}%` }}
+                      style={{ width: `${unlockedPct}%` }}
                     />
                   </div>
                   <p className="mt-3 text-xs text-slateish">
-                    {Math.round(barPct)}% of your {LTV_CAP * 100}% borrowing base is unencumbered
+                    {formatPercent(unlockedPct, 1)} of your property&rsquo;s valuation can be unlocked
                   </p>
 
                   {/* The working, shown. */}
@@ -164,7 +165,7 @@ export function EquityCalculator() {
                     <Row label="Less outstanding mortgage" value={`− ${formatSGD(outstandingLoan)}`} muted />
                     <Row label="Less CPF with accrued interest" value={`− ${formatSGD(cpfUsed)}`} muted />
                     <Row
-                      label={`Indicative repayment · ${TENURE_YEARS}yr at ${INDICATIVE_RATE}%`}
+                      label={`Indicative repayment · ${TENURE_YEARS}yr at ${INDICATIVE_RATE.toFixed(2)}%`}
                       value={`${formatSGD(animatedInstalment)}/mo`}
                       emphasis
                     />

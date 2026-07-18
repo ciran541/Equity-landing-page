@@ -79,7 +79,9 @@ export function Faq() {
                         }}
                         className="overflow-hidden"
                       >
-                        <p className="max-w-prose pb-8 pr-10 text-base leading-relaxed text-slateish">
+                        {/* whitespace-pre-line preserves the blank line in
+                            multi-paragraph answers without needing markup. */}
+                        <p className="max-w-prose whitespace-pre-line pb-8 pr-10 text-base leading-relaxed text-slateish">
                           {faq.a}
                         </p>
                       </motion.div>

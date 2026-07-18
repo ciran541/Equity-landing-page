@@ -19,7 +19,7 @@
 export const LTV_CAP = 0.75;
 
 /** Indicative only — replace with the live panel average at build/fetch time. */
-export const INDICATIVE_RATE = 2.6;
+export const INDICATIVE_RATE = 1.4;
 
 export type PropertyKind = "private-condo" | "landed" | "hdb";
 

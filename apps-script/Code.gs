@@ -32,7 +32,8 @@ var COLUMNS = [
   "Property Type",
   "Estimated Property Value",
   "Outstanding Loan",
-  "Indicative Equity (before CPF)",
+  "CPF Used (with Accrued Interest)",
+  "Indicative Equity",
   "Lead Source",
 ];
 
@@ -90,7 +91,8 @@ function appendRow(lead) {
       lead["Property Type"] || "",
       lead["Estimated Property Value"] || "",
       lead["Outstanding Loan"] || "",
-      lead["Indicative Equity (before CPF)"] || "",
+      lead["CPF Used (with Accrued Interest)"] || "",
+      lead["Indicative Equity"] || "",
       lead.leadSource || "",
     ]);
   } finally {

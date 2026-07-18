@@ -11,6 +11,7 @@ type Payload = {
   propertyType?: string;
   propertyValue?: string;
   outstandingLoan?: string;
+  cpfUsed?: string;
   /** Honeypot — must stay empty. */
   company?: string;
 };
@@ -61,6 +62,7 @@ export async function POST(request: Request) {
     propertyType: body.propertyType?.trim() || "Not specified",
     propertyValue: parseNumber(body.propertyValue ?? ""),
     outstandingLoan: parseNumber(body.outstandingLoan ?? ""),
+    cpfUsed: parseNumber(body.cpfUsed ?? ""),
     submittedAt: new Date().toISOString(),
   };
 

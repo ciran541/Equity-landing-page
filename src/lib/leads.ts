@@ -9,6 +9,8 @@ export type Lead = {
   propertyType: string;
   propertyValue: number;
   outstandingLoan: number;
+  /** Total CPF used on the property, including accrued interest. */
+  cpfUsed: number;
   submittedAt: string;
 };
 
@@ -38,15 +40,17 @@ export function toE164(raw: string) {
 
 /**
  * Indicative equity, computed server-side so the advisor sees the figure in the
- * CRM alongside the lead rather than re-deriving it. CPF is unknown at form
- * time, so this is the ceiling — labelled as such where it is shown.
+ * CRM alongside the lead rather than re-deriving it. CPF is now collected on the
+ * form, so when it is provided the figure is a genuine estimate; when it is left
+ * blank the calculation runs with CPF = 0 and the figure is a ceiling, which the
+ * accompanying "CPF" field makes visible.
  */
 function indicativeEquity(lead: Lead) {
   if (!lead.propertyValue) return null;
   const { availableEquity } = estimateEquity({
     propertyValue: lead.propertyValue,
     outstandingLoan: lead.outstandingLoan,
-    cpfUsed: 0,
+    cpfUsed: lead.cpfUsed,
   });
   return availableEquity;
 }
@@ -57,7 +61,10 @@ function fields(lead: Lead) {
     "Property Type": lead.propertyType,
     "Estimated Property Value": lead.propertyValue ? formatSGDExplicit(lead.propertyValue) : "Not provided",
     "Outstanding Loan": lead.outstandingLoan ? formatSGDExplicit(lead.outstandingLoan) : "Not provided",
-    "Indicative Equity (before CPF)": equity === null ? "Not calculated" : formatSGDExplicit(equity),
+    "CPF Used (with Accrued Interest)": lead.cpfUsed ? formatSGDExplicit(lead.cpfUsed) : "Not provided",
+    // Stable key (a fixed Sheet column can't take a dynamic label). When CPF is
+    // blank this is a ceiling — the CPF field above signals that to the advisor.
+    "Indicative Equity": equity === null ? "Not calculated" : formatSGDExplicit(equity),
     "Submitted At": lead.submittedAt,
   };
 }

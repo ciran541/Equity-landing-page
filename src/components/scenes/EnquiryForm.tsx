@@ -40,6 +40,7 @@ export function EnquiryForm({ id = "enquiry-form" }: { id?: string }) {
     propertyType: propertyTypes[0] as string,
     propertyValue: "",
     outstandingLoan: "",
+    cpfUsed: "",
     name: "",
     phone: "",
     email: "",
@@ -134,9 +135,9 @@ export function EnquiryForm({ id = "enquiry-form" }: { id?: string }) {
         ))}
       </div>
 
-      <form onSubmit={onSubmit} noValidate className="mt-6">
+      <form onSubmit={onSubmit} noValidate className="mt-5">
         {step === 1 ? (
-          <div className="space-y-4">
+          <div className="space-y-3">
             <Select
               name="propertyType"
               label="Property type"
@@ -161,11 +162,19 @@ export function EnquiryForm({ id = "enquiry-form" }: { id?: string }) {
               value={values.outstandingLoan}
               onValueChange={setValue("outstandingLoan")}
             />
+            <NumberField
+              name="cpfUsed"
+              label="Total CPF used with accrued interest"
+              placeholder="180,000"
+              prefix="S$"
+              value={values.cpfUsed}
+              onValueChange={setValue("cpfUsed")}
+            />
 
             <button
               type="button"
               onClick={next}
-              className="group mt-2 flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-ink text-base font-medium text-white shadow-card transition-all duration-500 ease-calm hover:bg-ink-700 hover:shadow-lift"
+              className="group mt-1 flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-ink text-base font-medium text-white shadow-card transition-all duration-500 ease-calm hover:bg-ink-700 hover:shadow-lift"
             >
               Continue
               <HiArrowLongRight size={20} className="transition-transform duration-500 ease-calm group-hover:translate-x-1" />
@@ -241,8 +250,8 @@ export function EnquiryForm({ id = "enquiry-form" }: { id?: string }) {
 
       <p className="mt-5 flex items-start gap-2 text-[0.6875rem] leading-relaxed text-slateish">
         <HiOutlineLockClosed size={13} className="mt-0.5 shrink-0" />
-        No fees, no obligation, no credit check. Your details are used to prepare your review and are
-        never sold.
+        Your review is completely free, with no obligation and no credit checks. Your information is
+        kept strictly confidential and used only to prepare your mortgage assessment.
       </p>
     </div>
   );

@@ -37,20 +37,21 @@ export function UnlockReasons() {
             <MaskLines
               as="h2"
               className="mt-5 font-display text-display-md font-light text-ink lg:text-display-lg"
-              lines={["Nobody wants", <em key="e" className="italic text-azure-600">a loan.</em>]}
+              lines={["Everyone wants", <em key="e" className="italic text-azure-600">cheaper financing.</em>]}
             />
           </div>
           <Reveal className="max-w-prose lg:pb-3">
             <p className="text-base leading-relaxed text-slateish lg:text-lg">
-              They want the extension built, the business funded, the fees paid, the debt gone. The
-              facility is only the instrument. These are the objectives our clients actually bring
-              us — and each one implies a different structure.
+              When mortgage rates are lower than many other forms of financing, it often makes
+              financial sense to leverage the equity in your property instead. Whether you&rsquo;re
+              renovating, investing, or consolidating higher-interest debt, an equity loan can help
+              your money work harder.
             </p>
           </Reveal>
         </div>
 
         <ul ref={ref} className="mt-10 grid gap-px overflow-hidden rounded-card bg-hairline sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
-          {reasons.map(({ id, title, copy, note, Icon }) => (
+          {reasons.map(({ id, title, copy, Icon }) => (
             <li
               key={id}
               data-reason-card
@@ -59,10 +60,6 @@ export function UnlockReasons() {
               <Icon size={26} className="text-azure-600" aria-hidden />
               <h3 className="mt-5 font-display text-xl font-light text-ink lg:text-2xl">{title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-slateish">{copy}</p>
-              <p className="mt-5 flex items-center gap-2.5 text-[0.625rem] uppercase tracking-[0.14em] text-slateish/80">
-                <span aria-hidden className="h-px w-4 bg-azure transition-all duration-700 ease-calm group-hover:w-7" />
-                {note}
-              </p>
             </li>
           ))}
 

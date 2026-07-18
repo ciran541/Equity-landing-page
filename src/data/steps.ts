@@ -2,38 +2,30 @@ export type Step = {
   index: string;
   title: string;
   copy: string;
-  meta: string;
+  /** Optional small-caps line beneath the step. Omitted on most steps. */
+  meta?: string;
 };
 
 export const steps: Step[] = [
   {
     index: "01",
     title: "Consultation",
-    copy: "We start with your objective, not a product. What the capital is for shapes the structure, the tenure and the lender.",
-    meta: "45 minutes · no obligation",
+    copy: "We provide a complimentary consultation without obligation, where we will analyze and make a suitable recommendation based off the circumstances surrounding your situation.",
   },
   {
     index: "02",
     title: "We compare 16+ banks",
-    copy: "We place your profile against the full panel, including rates that are never published. You see the workings, not just the winner.",
-    meta: "Indicative terms within 24 hours",
+    copy: "You will always get the most competitive offer available in the market.",
   },
   {
     index: "03",
-    title: "Application",
-    copy: "We assemble the file, pre-empt the credit questions, and submit to the lender whose criteria you actually fit.",
-    meta: "We handle the paperwork",
+    title: "Application & Approval",
+    copy: "Upon completion of application, typical turnaround is around 5 working days for loan approval.",
   },
   {
     index: "04",
-    title: "Approval",
-    copy: "Valuation is instructed and the letter of offer is issued. We read it with you, clause by clause.",
-    meta: "Typically 2–3 weeks",
-  },
-  {
-    index: "05",
     title: "Funds released",
-    copy: "The facility is drawn down and the capital is yours — held against an asset you already own.",
+    copy: "Upon acceptance of the letter of offer, you can expect the funds to reach you within 1 month after loan disbursement.",
     meta: "Equity, unlocked",
   },
 ];
