@@ -3,6 +3,7 @@ import { formatSGDExplicit } from "./format";
 
 export type Lead = {
   name: string;
+  /** Empty when the visitor chose not to give one. */
   email: string;
   /** E.164, e.g. +6591234567. */
   phone: string;
@@ -11,6 +12,8 @@ export type Lead = {
   outstandingLoan: number;
   /** Total CPF used on the property, including accrued interest. */
   cpfUsed: number;
+  /** Which ad they came from, e.g. "source: facebook | campaign: q1". */
+  campaign: string;
   submittedAt: string;
 };
 
@@ -65,6 +68,7 @@ function fields(lead: Lead) {
     // Stable key (a fixed Sheet column can't take a dynamic label). When CPF is
     // blank this is a ceiling — the CPF field above signals that to the advisor.
     "Indicative Equity": equity === null ? "Not calculated" : formatSGDExplicit(equity),
+    "Ad Campaign": lead.campaign || "Not tracked",
     "Submitted At": lead.submittedAt,
   };
 }
@@ -120,7 +124,8 @@ async function sendToPrivyr(lead: Lead): Promise<DeliveryReport> {
   try {
     const res = await post(process.env.PRIVYR_WEBHOOK_URL!, {
       name: lead.name,
-      email: lead.email,
+      // Omitted rather than blank: an empty string is not a valid address.
+      email: lead.email || undefined,
       phone: lead.phone,
       lead_source: LEAD_SOURCE,
       other_fields: fields(lead),

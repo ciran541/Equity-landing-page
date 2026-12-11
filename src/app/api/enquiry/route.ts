@@ -12,8 +12,9 @@ type Payload = {
   propertyValue?: string;
   outstandingLoan?: string;
   cpfUsed?: string;
+  campaign?: string;
   /** Honeypot — must stay empty. */
-  company?: string;
+  hp_ref?: string;
 };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -38,7 +39,7 @@ export async function POST(request: Request) {
   }
 
   // Silently accept bots so they don't learn to adapt.
-  if (body.company) {
+  if (body.hp_ref) {
     return NextResponse.json({ ok: true });
   }
 
@@ -48,8 +49,9 @@ export async function POST(request: Request) {
   const phone = body.phone?.trim() ?? "";
 
   if (name.length < 2) errors.name = "Please enter your name.";
-  if (!EMAIL.test(email)) errors.email = "Please enter a valid email address.";
-  if (!PHONE.test(phone)) errors.phone = "Please enter a valid Singapore number.";
+  // Optional: the advisor follows up by phone, and every required field costs leads.
+  if (email && !EMAIL.test(email)) errors.email = "That email doesn’t look right.";
+  if (!PHONE.test(phone)) errors.phone = "Please enter an 8-digit Singapore number.";
 
   if (Object.keys(errors).length > 0) {
     return NextResponse.json({ errors }, { status: 422 });
@@ -63,6 +65,7 @@ export async function POST(request: Request) {
     propertyValue: parseNumber(body.propertyValue ?? ""),
     outstandingLoan: parseNumber(body.outstandingLoan ?? ""),
     cpfUsed: parseNumber(body.cpfUsed ?? ""),
+    campaign: (body.campaign ?? "").trim().slice(0, 500),
     submittedAt: new Date().toISOString(),
   };
 

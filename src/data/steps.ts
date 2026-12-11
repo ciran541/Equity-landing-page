@@ -1,31 +1,24 @@
-export type Step = {
-  index: string;
-  title: string;
-  copy: string;
-  /** Optional small-caps line beneath the step. Omitted on most steps. */
-  meta?: string;
-};
+export type Step = { when: string; title: string; copy: string };
 
 export const steps: Step[] = [
   {
-    index: "01",
-    title: "Consultation",
-    copy: "We provide a complimentary consultation without obligation, where we will analyze and make a suitable recommendation based off the circumstances surrounding your situation.",
+    when: "Within 1 business day",
+    title: "Dexter gets in touch",
+    copy: "He’ll ask what the money is for and check your numbers. It’s free, and you can stop there.",
   },
   {
-    index: "02",
-    title: "We compare 16+ banks",
-    copy: "You will always get the most competitive offer available in the market.",
+    when: "That first week",
+    title: "We go to the banks",
+    copy: "We compare 16+ of them and show you the offers. You choose, we handle the application.",
   },
   {
-    index: "03",
-    title: "Application & Approval",
-    copy: "Upon completion of application, typical turnaround is around 5 working days for loan approval.",
+    when: "About 5 working days",
+    title: "The bank approves",
+    copy: "That’s the usual wait once your application is in. Then you sign the letter of offer.",
   },
   {
-    index: "04",
-    title: "Funds released",
-    copy: "Upon acceptance of the letter of offer, you can expect the funds to reach you within 1 month after loan disbursement.",
-    meta: "Equity, unlocked",
+    when: "Within about a month",
+    title: "Cash reaches your account",
+    copy: "Counted from the day the loan is disbursed.",
   },
 ];

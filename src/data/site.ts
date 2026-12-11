@@ -1,48 +1,30 @@
-/**
- * Single source of truth for company facts, contact details and legal copy.
- * Placeholder values are marked so they can be swapped without touching UI.
- */
+/** Single source of truth for company facts, contact details and legal copy. */
+
+const PHONE_DIGITS = "6581385611";
+
+/** wa.me wants digits only. The prefilled text starts the conversation for them. */
+export const whatsappHref = (message: string) =>
+  `https://wa.me/${PHONE_DIGITS}?text=${encodeURIComponent(message)}`;
+
 export const site = {
   name: "The Loan Connection",
-  shortName: "TLC",
-  // No trailing period: the copyright line appends one. Unverified — confirm the
-  // registered entity name before launch.
-  legalName: "The Loan Connection Pte Ltd",
-  positioning: "Independent mortgage consultancy",
   url: "https://theloanconnection.com.sg",
   description:
-    "An independent Singapore mortgage consultancy. We compare home equity loan solutions across 16+ banks so you can unlock the wealth already built into your property.",
+    "Own a condo, EC or landed home in Singapore? See how much you could borrow against it in about a minute. The Loan Connection compares 16+ banks for you, free.",
   bankCount: 16,
-  homeownersAssisted: "4,000+",
   contact: {
     phone: "+65 8138 5611",
-    phoneHref: "tel:+6581385611",
-    // Same number as WhatsApp. wa.me wants digits only, no "+" or spaces.
-    // The prefilled text drops the visitor straight into a started conversation.
-    whatsappHref:
-      "https://wa.me/6581385611?text=Hi%20TLC%2C%20I%27d%20like%20to%20ask%20about%20a%20home%20equity%20loan.",
+    phoneHref: `tel:+${PHONE_DIGITS}`,
     email: "hello@theloanconnection.com.sg",
     address: "1 Fullerton Rd, #02-01, Singapore 049213",
   },
-  licensing: {
-    note: "The Loan Connection is an independent mortgage consultancy. We are not a lender. All loans are underwritten and granted by the respective banks, subject to their credit assessment and prevailing MAS regulations.",
-  },
-  trust: [
-    "No brokerage fees",
-    `${16}+ bank panel`,
-    "No obligation",
-  ],
+  privacyHref: "https://theloanconnection.com.sg/privacy-policy/",
+  disclaimer:
+    "The Loan Connection is an independent mortgage consultancy, not a lender. Loans are granted by the banks, subject to their credit assessment and prevailing MAS regulations. Figures on this page are estimates, not an offer of credit. An equity loan is secured against your property.",
 } as const;
 
-/**
- * Footer links only. The header carries no navigation — on a paid landing page
- * every nav item is an exit from the one action that matters.
- */
-export const nav = [
-  { label: "Why unlock equity", href: "#reasons" },
-  { label: "Equity calculator", href: "#calculator" },
-  { label: "How it works", href: "#process" },
-  { label: "Why TLC", href: "#about" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "FAQ", href: "#faq" },
-] as const;
+export const whatsappMessages = {
+  general: "Hi TLC, I'd like to ask about a home equity loan.",
+  hdb: "Hi TLC, I own an HDB flat and would like to check if I can pay less on my home loan.",
+  submitted: "Hi Dexter, I just sent my details on your home equity page.",
+} as const;

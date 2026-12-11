@@ -1,30 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader } from "next/font/google";
-import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { Nanum_Pen_Script, Schibsted_Grotesk } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { StickyBar } from "@/components/layout/StickyBar";
+import { EnquiryProvider } from "@/components/providers/EnquiryProvider";
+import { MetaPixel } from "@/components/providers/MetaPixel";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const sans = Inter({
+const sans = Schibsted_Grotesk({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-sans",
 });
 
-/** High-contrast editorial serif — carries the "financial publication" voice. */
-const display = Newsreader({
-  subsets: ["latin"],
+/** Handwriting for the notes on the building. Below the fold, so never preloaded. */
+const pen = Nanum_Pen_Script({
+  weight: "400",
+  preload: false,
   display: "swap",
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
+  variable: "--font-pen",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Home Equity Loans Singapore | Unlock Your Property Wealth — The Loan Connection",
+    default: "Home Equity Loans in Singapore | The Loan Connection",
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -41,38 +42,40 @@ export const metadata: Metadata = {
     locale: "en_SG",
     url: site.url,
     siteName: site.name,
-    title: "Unlock the Wealth Already Built Into Your Home",
+    title: "How much cash is sitting in your home?",
     description: site.description,
-    images: [{ url: "/images/brand/tlc-square.png", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/images/brand/share.jpg", width: 1200, height: 630, alt: site.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Unlock the Wealth Already Built Into Your Home",
+    title: "How much cash is sitting in your home?",
     description: site.description,
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#052D4A",
+  themeColor: "#FFFFFF",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-SG" className={`${sans.variable} ${display.variable}`}>
+    <html lang="en-SG" className={`${sans.variable} ${pen.variable}`}>
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-control focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:text-white"
         >
           Skip to content
         </a>
-        <SmoothScrollProvider>
+        <EnquiryProvider>
           <SiteHeader />
           <main id="main">{children}</main>
           <SiteFooter />
-        </SmoothScrollProvider>
+          <StickyBar />
+        </EnquiryProvider>
+        <MetaPixel />
       </body>
     </html>
   );

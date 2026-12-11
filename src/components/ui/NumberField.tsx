@@ -3,9 +3,7 @@
 import { useId, useLayoutEffect, useRef } from "react";
 import { groupDigits } from "@/lib/format";
 import { cn } from "@/lib/cn";
-
-const control =
-  "h-[3.25rem] w-full rounded-xl border border-hairline bg-white px-4 py-3 text-base text-graphite transition-colors duration-300 placeholder:text-slateish/50 hover:border-slateish/40 focus:border-azure focus:outline-none focus:ring-2 focus:ring-azure/25";
+import { FieldShell, controlClass, errorClass } from "./Field";
 
 type Props = {
   name: string;
@@ -46,7 +44,6 @@ export function NumberField({
   maxDigits = 10,
 }: Props) {
   const id = useId();
-  const errorId = `${id}-error`;
   const inputRef = useRef<HTMLInputElement>(null);
   const caretRef = useRef<number | null>(null);
 
@@ -96,46 +93,24 @@ export function NumberField({
   }
 
   return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm text-slateish">
-        {label}
-      </label>
-      <div className="relative">
-        {prefix ? (
-          <span
-            aria-hidden
-            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base text-slateish"
-          >
-            {prefix}
-          </span>
-        ) : null}
-        <input
-          ref={inputRef}
-          id={id}
-          name={name}
-          type="text"
-          // "numeric" gives a digits-only keypad; "decimal" would offer a
-          // separator key that this field strips anyway.
-          inputMode="numeric"
-          autoComplete="off"
-          placeholder={placeholder}
-          value={value}
-          onChange={handleChange}
-          onKeyDown={handleKeyDown}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? errorId : undefined}
-          className={cn(
-            control,
-            prefix && "pl-12",
-            error && "border-red-400 focus:border-red-500 focus:ring-red-500/20",
-          )}
-        />
-      </div>
-      {error ? (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs text-red-600">
-          {error}
-        </p>
-      ) : null}
-    </div>
+    <FieldShell id={id} label={label} error={error} prefix={prefix}>
+      <input
+        ref={inputRef}
+        id={id}
+        name={name}
+        type="text"
+        // "numeric" gives a digits-only keypad; "decimal" would offer a
+        // separator key that this field strips anyway.
+        inputMode="numeric"
+        autoComplete="off"
+        placeholder={placeholder}
+        value={value}
+        onChange={handleChange}
+        onKeyDown={handleKeyDown}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className={cn(controlClass, prefix && "pl-9", error && errorClass)}
+      />
+    </FieldShell>
   );
 }

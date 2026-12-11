@@ -14,8 +14,8 @@ export const googleRating = {
 
 export const advisor = {
   name: "Dexter Sim",
-  title: "Your Mortgage Advisor",
-  /** Full-length cut-out, transparent — for the reviews panel. */
+  title: "Founder, The Loan Connection",
+  /** Full-length cut-out, transparent — for the hero. */
   image: "/images/brand/dexter-sim.webp",
   /** Head-and-shoulders crop of the same photo. A circular avatar cropped from
    *  the full-length version lands on his chest, so it gets its own asset. */
@@ -42,7 +42,7 @@ export const reviews: Review[] = [
     id: "trusted-expert",
     quote:
       "Dexter is not just my mortgage advisor—he is also my trusted go-to expert for my clients' mortgage needs as well.",
-    reviewer: "Verified Google review",
+    reviewer: "Google reviewer",
     rating: 5,
   },
 ];

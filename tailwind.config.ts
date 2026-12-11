@@ -2,89 +2,44 @@ import type { Config } from "tailwindcss";
 
 /**
  * TLC brand system.
- * Accent (azure) is deliberately scarce: it marks equity values and primary
- * actions only, so it never reads as promotional.
+ *
+ * Every colour is sampled from something TLC already owns: marigold, blue and
+ * teal from the facets of the logo, sky from Dexter's shirt, ink from the
+ * logo's navy facet. Marigold is the field colour; ink is the action colour.
  */
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        ink: {
-          DEFAULT: "#052D4A",
-          900: "#02182A",
-          800: "#052D4A",
-          700: "#0A3E63",
-          600: "#12547F",
-          500: "#1D6C9E",
-        },
-        azure: {
-          DEFAULT: "#03A9E7",
-          600: "#0289BC",
-          500: "#03A9E7",
-          400: "#38BFF0",
-          200: "#A5E2F8",
-          50: "#EAF7FE",
-        },
-        surface: "#F7F8FA",
-        graphite: "#1A1A1A",
-        slateish: "#6B7280",
-        hairline: "#E7EAEF",
+        ink: { DEFAULT: "#14203A", soft: "#4B566C" },
+        night: { DEFAULT: "#101B33", raised: "#1B2947", line: "#33415F" },
+        marigold: { DEFAULT: "#FFC940", deep: "#F7B928", pale: "#FFF3D1" },
+        sky: { DEFAULT: "#DCEAF9", deep: "#BBD6F2" },
+        line: "#D5DBE6",
+        link: "#1559B0",
+        // The home's 100 windows. Amber is meant to outshine the others.
+        tower: { loan: "#3F86E0", cpf: "#2FA893", cash: "#FFC940", cushion: "#2A395A" },
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "Georgia", "serif"],
+        // Dexter's margin notes on the building, and nothing else.
+        pen: ["var(--font-pen)", "cursive"],
       },
       fontSize: {
-        // Fluid editorial scale — clamp keeps headings composed on every breakpoint.
-        "display-xl": ["clamp(2.5rem, 4.6vw, 4.5rem)", { lineHeight: "1.02", letterSpacing: "-0.03em" }],
-        "display-lg": ["clamp(2.25rem, 5.2vw, 4.75rem)", { lineHeight: "1.0", letterSpacing: "-0.025em" }],
-        "display-md": ["clamp(1.875rem, 3.6vw, 3.25rem)", { lineHeight: "1.08", letterSpacing: "-0.02em" }],
-        "display-sm": ["clamp(1.5rem, 2.4vw, 2.125rem)", { lineHeight: "1.15", letterSpacing: "-0.015em" }],
-        "numeric-xl": ["clamp(2.5rem, 6vw, 5rem)", { lineHeight: "1", letterSpacing: "-0.035em" }],
-        eyebrow: ["0.6875rem", { lineHeight: "1", letterSpacing: "0.22em" }],
+        hero: ["clamp(1.8rem, 1.1rem + 4.1vw, 4.5rem)", { lineHeight: "1", letterSpacing: "-0.035em" }],
+        title: ["clamp(1.875rem, 1.45rem + 1.9vw, 3.25rem)", { lineHeight: "1.06", letterSpacing: "-0.03em" }],
       },
-      spacing: {
-        section: "clamp(6rem, 12vh, 11rem)",
-        gutter: "clamp(1.25rem, 5vw, 6rem)",
-      },
-      maxWidth: {
-        shell: "88rem",
-        prose: "34rem",
-      },
-      borderRadius: {
-        card: "1.25rem",
-      },
-      boxShadow: {
-        card: "0 1px 2px rgba(5, 45, 74, 0.04), 0 12px 32px -12px rgba(5, 45, 74, 0.14)",
-        lift: "0 2px 4px rgba(5, 45, 74, 0.05), 0 28px 60px -20px rgba(5, 45, 74, 0.22)",
-        panel: "0 40px 90px -30px rgba(5, 45, 74, 0.35)",
-      },
-      transitionTimingFunction: {
-        // Calm, no overshoot. Motion should settle, never bounce.
-        calm: "cubic-bezier(0.22, 1, 0.36, 1)",
-        glide: "cubic-bezier(0.65, 0, 0.35, 1)",
-      },
+      maxWidth: { shell: "76rem" },
+      borderRadius: { card: "1.25rem", control: "0.75rem" },
+      boxShadow: { card: "0 18px 40px -18px rgba(90, 58, 0, 0.45)" },
       keyframes: {
-        "fade-rise": {
-          from: { opacity: "0", transform: "translateY(14px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
-        "sheen-drift": {
-          "0%, 100%": { transform: "translate3d(0,0,0) scale(1)" },
-          "50%": { transform: "translate3d(0,-1.5%,0) scale(1.04)" },
-        },
-        // Track holds two copies of the list; -50% lands exactly on the seam.
-        marquee: {
-          from: { transform: "translate3d(0,0,0)" },
-          to: { transform: "translate3d(-50%,0,0)" },
+        step: {
+          from: { opacity: "0", transform: "translateX(14px)" },
+          to: { opacity: "1", transform: "none" },
         },
       },
-      animation: {
-        "fade-rise": "fade-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both",
-        "sheen-drift": "sheen-drift 18s cubic-bezier(0.45, 0, 0.55, 1) infinite",
-        marquee: "marquee 38s linear infinite",
-      },
+      animation: { step: "step 0.28s ease-out" },
     },
   },
   plugins: [],

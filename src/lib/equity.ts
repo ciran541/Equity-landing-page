@@ -63,7 +63,7 @@ export function estimateEquity({
       equityStake,
       ineligible: true,
       reason:
-        "HDB flats are not eligible for equity term loans under prevailing rules. A repricing or refinancing review may still reduce your monthly repayment.",
+        "HDB flats are not eligible for equity loans.",
     };
   }
 
@@ -74,7 +74,7 @@ export function estimateEquity({
     ineligible: false,
     reason:
       availableEquity === 0
-        ? "Your outstanding loan and CPF utilisation currently use the full 75% borrowing base. An advisor can review your options as the loan amortises."
+        ? "What you owe and the CPF you’ve used already take up the 75% banks will lend. That changes as you pay the loan down."
         : undefined,
   };
 }

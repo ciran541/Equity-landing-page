@@ -13,12 +13,8 @@ npm run typecheck
 
 ## Stack
 
-Next.js 15 (App Router) · TypeScript · Tailwind · GSAP + ScrollTrigger · Lenis ·
-Framer Motion · next/font · next/image · react-icons.
-
-GSAP drives scroll-linked motion (mask reveals, the timeline rail). Framer Motion
-drives the two state-driven transitions (reviews carousel, FAQ accordion). Lenis
-provides smooth scroll, driven from GSAP's ticker so the two share one clock.
+Next.js 15 (App Router) · TypeScript · Tailwind · next/font · next/image · react-icons.
+No animation or scroll libraries: motion is CSS, and the FAQ is native `<details>`.
 
 ## Structure
 
@@ -26,42 +22,48 @@ provides smooth scroll, driven from GSAP's ticker so the two share one clock.
 src/
   app/            layout, page, globals, icon, /api/enquiry
   components/
-    layout/       SiteHeader, SiteFooter
-    providers/    SmoothScrollProvider (Lenis + ScrollTrigger)
-    scenes/       one component per scene, in page order
-    ui/           Field, Eyebrow, Reveal/MaskLines, ValueSlider, Button
-  data/           all copy and content — no strings live in components
-  hooks/          useGsapScope, useCountUp, usePrefersReducedMotion
-  lib/            equity (domain math), format, cn
+    layout/       SiteHeader, SiteFooter, StickyBar (phones only)
+    providers/    EnquiryProvider (shared form state), MetaPixel
+    scenes/       one component per section, plus EnquiryForm and Tower
+    ui/           Field, NumberField, ValueSlider, WhatsAppLink
+  data/           banks, reviews, uses, steps, FAQs, company facts
+  lib/            equity (domain math), leads, track, attribution, format, cn
 ```
 
-Content is fully separated from UI: to change copy, reviews, bank logos or figures,
-edit `src/data/*`. To change the brand system, edit `tailwind.config.ts`.
+Lists and company facts live in `src/data/*`; headings sit in their section component.
+The brand system is `tailwind.config.ts`.
 
 ## Running order
 
-1. **Hero + form** — headline, Google rating, then the form. Above the fold.
-2. **Bank panel** — the real bank logos TLC supplied.
-3. **Why homeowners unlock** — objectives, not features.
-4. **Equity calculator** — live figure, no gate.
-5. **How it works** — timeline whose rail draws with scroll.
-6. **Why TLC** — authority in prose.
-7. **Reviews** — real Google reviews, verbatim, beside Dexter Sim.
-8. **FAQ** — minimal accordion.
-9. **Final CTA** — the same form again.
+1. **Hero + form**: headline, Dexter, first question. On screen without scrolling on a phone.
+2. **Banks**: who pays TLC, and the panel.
+3. **The building**: 100 windows, each 1% of the home's value. Lit windows are the cash.
+4. **What people use it for**, next to when TLC would advise against it.
+5. **Reviews**: real Google reviews, verbatim.
+6. **What happens next**, with timings.
+7. **FAQ**
+8. **The form again.**
 
-### Why the form is duplicated, not linked
+### How the form works
 
-`EnquiryForm` is instanced twice (hero and final CTA) and takes an `id` so the two
-never collide. Sending a visitor who has just finished reading back up nine sections
-is friction at exactly the moment intent peaks.
+Property type (one tap), rough figures, then the estimate with the contact fields under
+it. The estimate comes *before* we ask for a phone number. Both forms and the building
+share their answers through `EnquiryProvider`, so nobody types a number twice. HDB owners
+are told straight away that they aren't eligible and offered a WhatsApp chat instead.
+Email is optional.
 
-### Why step 1 asks for no personal details
+## Meta ads
 
-Step 1 is property only; contact details come at step 2, once there is sunk effort to
-protect. Step 1 is capped at three fields so the whole step — including the Continue
-button — fits above the fold on a 390×844 phone. Adding a fourth field pushes the
-button off-screen; this was measured, not guessed.
+- **Pixel**: set `NEXT_PUBLIC_META_PIXEL_ID` and rebuild. Blank means no pixel loads.
+- **Events** (`src/lib/track.ts`): `PageView`; `EstimateViewed` (custom, for retargeting);
+  `Contact` on a WhatsApp click; `Lead` only after the enquiry is delivered. Optimise
+  campaigns for `Lead`. Property values and contact details are never sent to Meta.
+- **Which ad a lead came from**: put this in the ad's URL parameters, and it arrives on the
+  lead as "Ad Campaign":
+
+  ```
+  utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}
+  ```
 
 ## Assets
 
@@ -69,7 +71,9 @@ button off-screen; this was measured, not guessed.
 
 ```
 public/images/
-  brand/  tlc-logo.png, tlc-square.png, google-logo.svg,
+  brand/  tlc-logo-full.png (header), tlc-logo.png (old layout, unused),
+          tlc-square.png, google-logo.svg,
+          share.jpg            (1200x630 link preview)
           dexter-sim.webp      (full-length cut-out, transparent)
           dexter-avatar.webp   (head-and-shoulders crop, generated from the above)
   banks/  dbs, ocbc, cimb, hsbc, citibank, boc, maybank,
@@ -84,11 +88,6 @@ node -e "require('sharp')('public/images/brand/dexter-sim.webp')
   .extract({left:260,top:0,width:620,height:620}).resize(320,320)
   .webp({quality:88}).toFile('public/images/brand/dexter-avatar.webp')"
 ```
-
-Bank logos are SVG and bypass the image optimizer entirely (next/image passes SVG
-through; `/_next/image` returns 400 for it). They are therefore loaded **eagerly** —
-lazy-loading buys nothing and the duplicated half of the marquee track would flash
-gaps as it scrolled in.
 
 Replacing an image in place requires clearing `.next/cache/images`, or the optimizer
 serves the previous version from cache under the unchanged path.
@@ -106,18 +105,9 @@ The model in `src/lib/equity.ts` reflects the real product:
 
 ## Motion & accessibility
 
-Every animation is additive: content ships visible and GSAP only hides it if motion
-is permitted, so no-JS and reduced-motion visitors never meet a stranded element.
-`usePrefersReducedMotion` reads the preference **synchronously on first render** —
-deferring it to an effect caused timelines to build and revert, and
-`gsap.context().revert()` does not restore text a timeline set imperatively. The bank
-marquee stops entirely under reduced motion and becomes a plain wrap.
-
-Every interactive target is ≥44px. The reviews dots are 6px of visual inside a 44px
-button; the calculator sliders use a 44px track and thumb.
-
-Verified at 390×844 and 1440×900, with reduced motion emulated: no horizontal
-overflow, no console errors, no failed requests, no undersized tap targets.
+Content never depends on motion: the building is lit by default, and only goes dark to
+light up on scroll when motion is allowed. Tap targets are at least 44px, inputs use 16px
+text so iOS doesn't zoom, and focus moves to the new heading when the form changes step.
 
 ## Lead delivery
 
@@ -172,20 +162,10 @@ doesn't read `+6591234567` as a formula.
 
 ## Before launch
 
-1. **Deploy the Apps Script** and fill in `SHEETS_WEBAPP_URL` /
-   `SHEETS_SHARED_SECRET` in `.env.local`. Until then leads go to Privyr only —
-   the Sheet is skipped, not failed.
-2. **Meta pixel** — not installed. Add the pixel plus a `Lead` event on the step-2
-   success branch in `EnquiryForm`.
-3. **Remaining unverified copy** in `src/data/site.ts` — contact details are now
-   real, but `legalName` (used in the copyright line) and `hours` are still my
-   assumptions, and `homeownersAssisted` ("4,000+") is indicative. Confirm all
-   three.
-4. **Figures** — `INDICATIVE_RATE` in `src/lib/equity.ts` drives the calculator's
-   repayment estimate; confirm it against the current panel.
-5. **Third review** — the third Google review in `src/data/testimonials.ts` was
-   truncated in the source file and is attributed to "Verified Google review".
-   Restore the reviewer's name.
-6. **Send one real test lead** through the deployed site and confirm it appears in
-   both Privyr and the Sheet. The integration was verified against a local mock
-   rather than the live endpoints, to avoid planting test leads in the real CRM.
+1. **Meta pixel ID** in `NEXT_PUBLIC_META_PIXEL_ID`, then rebuild.
+2. **Redeploy `apps-script/Code.gs`** as a new version, so the Sheet gets its "Ad Campaign"
+   column. Until then leads still arrive in the Sheet, just without it.
+3. **Confirm `INDICATIVE_RATE`** in `src/lib/equity.ts`. It drives the monthly repayment shown
+   under the building.
+4. **Third review**: restore the reviewer's name in `src/data/testimonials.ts`.
+5. **Send one real test lead** through the deployed site and check Privyr and the Sheet.

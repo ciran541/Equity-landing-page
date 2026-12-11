@@ -1,7 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Loan Connection">
-  <rect width="64" height="64" rx="14" fill="#052D4A"/>
-  <!-- Roofline over an open aperture: property, opened. -->
-  <path d="M14 30.5 32 16l18 14.5" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M20 33v15h24V33" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="28.5" y="38" width="7" height="10" rx="1.4" fill="#03A9E7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600" role="img" aria-label="The Loan Connection">
+  <!-- The TLC diamond, traced from public/images/brand/tlc-square.png. -->
+  <defs>
+    <g id="d">
+      <path d="M0 0V-800L400-400Z" fill="#001435"/>
+      <path d="M0 0 400-400 800 0Z" fill="#4DC3B4"/>
+      <path d="M0 0H800L400 400Z" fill="#41B2AD"/>
+      <path d="M0 0 400 400 0 800Z" fill="#D88C00"/>
+      <path d="M0 0V800L-400 400Z" fill="#ECB200"/>
+      <path d="M0 0-400 400-800 0Z" fill="#B20800"/>
+      <path d="M0 0H-800L-400-400Z" fill="#D21600"/>
+      <path d="M0 0-400-400 0-800Z" fill="#187AD2"/>
+    </g>
+  </defs>
+  <g transform="translate(800 800)">
+    <use href="#d"/>
+    <path d="M0-506 506 0 0 506-506 0Z" fill="#fff"/>
+    <use href="#d" transform="scale(.469)"/>
+  </g>
 </svg>

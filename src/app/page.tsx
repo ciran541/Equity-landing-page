@@ -1,38 +1,28 @@
-import { Hero } from "@/components/scenes/Hero";
-import { BankPanel } from "@/components/scenes/BankPanel";
-import { UnlockReasons } from "@/components/scenes/UnlockReasons";
-import { EquityCalculator } from "@/components/scenes/EquityCalculator";
-import { HowItWorks } from "@/components/scenes/HowItWorks";
-import { WhyTLC } from "@/components/scenes/WhyTLC";
-import { Reviews } from "@/components/scenes/Reviews";
+import { Banks } from "@/components/scenes/Banks";
+import { Closing } from "@/components/scenes/Closing";
 import { Faq } from "@/components/scenes/Faq";
-import { FinalCta } from "@/components/scenes/FinalCta";
+import { Hero } from "@/components/scenes/Hero";
+import { HomeValue } from "@/components/scenes/HomeValue";
+import { Reviews } from "@/components/scenes/Reviews";
+import { Timeline } from "@/components/scenes/Timeline";
+import { Uses } from "@/components/scenes/Uses";
 import { faqs } from "@/data/faqs";
-import { googleRating } from "@/data/testimonials";
 import { site } from "@/data/site";
+import { googleRating } from "@/data/testimonials";
 
-/**
- * Paid-social running order.
- *
- * The form is the first thing on the page, not the last: traffic arrives from a
- * Meta ad already primed, so the page opens with the action and then earns the
- * scroll. Everything below is for the visitor who wants proof before acting —
- * bank panel, purpose, a live figure, the process, the firm, real reviews,
- * objections — and ends on the same form.
- */
+/** Ad traffic acts or leaves early, so the form leads and each section below answers one doubt. */
 export default function Home() {
   return (
     <>
       <StructuredData />
       <Hero />
-      <BankPanel />
-      <UnlockReasons />
-      <EquityCalculator />
-      <HowItWorks />
-      <WhyTLC />
+      <Banks />
+      <HomeValue />
+      <Uses />
       <Reviews />
+      <Timeline />
       <Faq />
-      <FinalCta />
+      <Closing />
     </>
   );
 }
@@ -45,9 +35,8 @@ function StructuredData() {
         "@type": "FinancialService",
         "@id": `${site.url}/#organisation`,
         name: site.name,
-        legalName: site.legalName,
         url: site.url,
-        logo: `${site.url}/images/brand/tlc-logo.png`,
+        logo: `${site.url}/images/brand/tlc-logo-full.png`,
         description: site.description,
         areaServed: { "@type": "Country", name: "Singapore" },
         telephone: site.contact.phone,

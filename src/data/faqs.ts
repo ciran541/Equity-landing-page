@@ -3,30 +3,30 @@ export type Faq = { q: string; a: string };
 export const faqs: Faq[] = [
   {
     q: "What exactly is a home equity loan?",
-    a: "It is a term loan secured against the property you already own. Banks will lend up to 75% of your property's current value; once your outstanding mortgage and any CPF monies used are accounted for, the remainder is equity you can draw as cash. You are not selling, moving, or taking on unsecured debt — you are borrowing against an asset already in your name, at mortgage rates.",
+    a: "It’s a loan secured against a property you already own. Banks will lend up to 75% of what your home is worth today. Take away what you still owe on the mortgage and the CPF you’ve used, and what’s left is the amount you could draw as cash. You keep the home and carry on living in it.",
   },
   {
-    q: "Is my HDB flat eligible?",
-    a: "No. Equity term loans are available on private residential property only — condominiums, executive condominiums that have passed their MOP period, and landed homes. HDB flats cannot be cash-out refinanced under prevailing rules. If you own an HDB flat, a repricing or refinancing review may still meaningfully reduce your monthly repayment, and we are happy to look at that.",
+    q: "What does TLC charge me?",
+    a: "Nothing. The banks pay us, and they all pay us the same, so we don’t earn more by steering you to a particular one.",
   },
   {
-    q: "What can I use the funds for?",
-    a: "Most common usage is to either clear off higher interest debt, or investment that can provide better interest yield.",
+    q: "Can I do this with an HDB flat?",
+    a: "No. Equity loans are only for private residential property: condos, landed homes, and executive condos that have passed their minimum occupation period. If you own an HDB flat, we can still check whether refinancing would lower your monthly repayment.",
   },
   {
-    q: "What does TLC charge?",
-    a: "We do not charge any fees to our clients. We are reimbursed equally by all banks, this helps us remain neutral in our recommendation.",
+    q: "Why does my CPF get subtracted?",
+    a: "CPF money you’ve used on the home, plus the interest it would have earned, has to go back to your CPF account when you cash out. So we take it off the estimate up front. You can find the figure in your CPF property withdrawal statement.",
   },
   {
-    q: "Will this affect my existing mortgage rate?",
-    a: "Not necessarily. An equity term loan can sit alongside your current mortgage as a separate facility, or be combined with a refinancing if your current package is out of lock-in and a better one exists. We model both and show you the total cost of each rather than the headline rate.",
+    q: "Will this change my current mortgage rate?",
+    a: "Not necessarily. The equity loan can sit beside your current mortgage as a separate loan. Or, if you’re out of lock-in and there’s a better package around, we can combine the two. We’ll work out both and show you the total cost of each.",
   },
   {
-    q: "How long does the process take?",
-    a: "Consultation to loan approval typically takes around 1 week.\n\nA min 2 months notice needs to be served to current bank in the event of a refinancing, equity loan is usually disbursed within 4 weeks from loan disbursement.",
+    q: "How long does it take?",
+    a: "Usually about a week from our first chat to approval. The cash typically follows within 4 weeks of the loan being disbursed. If you’re also moving your mortgage to a new bank, your current bank needs at least 2 months' notice.",
   },
   {
     q: "What documents will I need?",
-    a: "Your NRIC, latest Notice of Assessment (two years if self-employed), recent payslips, your twelve-month CPF contribution history, your CPF property withdrawal statement, and your current mortgage statement. We will tell you precisely which of these your chosen lender wants before you gather anything.",
+    a: "Your NRIC, latest Notice of Assessment (two years if you’re self-employed), recent payslips, 12 months of CPF contributions, your CPF property withdrawal statement and your current mortgage statement. Not every bank wants all of them, so wait until we’ve told you which ones to dig out.",
   },
 ];

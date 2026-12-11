@@ -15,19 +15,3 @@ export const banks: Bank[] = [
   { name: "Hong Leong Finance", logo: "/images/banks/hong-leong-finance.svg" },
   { name: "RHB", logo: "/images/banks/rhb.svg" },
 ];
-
-/** Selectable in the enquiry form — mirrors TLC's existing intake list. */
-export const currentBanks = [
-  "DBS",
-  "OCBC",
-  "UOB",
-  "Maybank",
-  "Standard Chartered",
-  "HSBC",
-  "Bank of China",
-  "RHB",
-  "Citibank",
-  "Hong Leong Finance",
-  "Others",
-  "Not applicable",
-] as const;

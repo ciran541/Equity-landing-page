@@ -3,97 +3,60 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --header-h: 76px;
-  }
-
   html {
     -webkit-tap-highlight-color: transparent;
-  }
-
-  /* Lenis drives scrolling; native smooth-scroll would fight it. */
-  html.lenis,
-  html.lenis body {
-    height: auto;
-  }
-
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-
-  .lenis.lenis-stopped {
-    overflow: hidden;
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-white text-graphite font-sans antialiased;
-    text-rendering: optimizeLegibility;
+    @apply bg-white font-sans text-base text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
   ::selection {
-    @apply bg-ink text-white;
+    @apply bg-marigold text-ink;
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-azure ring-offset-2 ring-offset-white rounded-sm;
-  }
-
-  /* Financial figures must never wobble as they animate. */
-  .tabular {
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: "tnum" 1;
+    @apply rounded-sm outline outline-[3px] outline-offset-2 outline-link;
   }
 }
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-shell px-gutter;
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
   }
 
-  .rule {
-    @apply h-px w-full bg-hairline;
+  .section {
+    @apply py-16 lg:py-24;
   }
 
-  /* Mask reveal: children rise out from behind a clipped line. */
-  .mask-line {
-    display: block;
-    overflow: hidden;
+  /* Focus ring that stays visible on the navy section. */
+  .on-dark :focus-visible {
+    @apply outline-marigold;
   }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .text-pretty {
-    text-wrap: pretty;
-  }
-
-  /*
-   * Subtle tooth over large photography — keeps gradients from banding.
-   * Apply only to an already-positioned element: declaring `position` here
-   * would land in the same cascade layer as Tailwind's `absolute` and silently
-   * override it, collapsing the element.
-   */
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.035;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+/* FAQ uses native <details>: it works before, and without, any JavaScript. */
+summary::-webkit-details-marker {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+    transition-delay: 0s !important;
   }
 }

@@ -35,6 +35,8 @@ var COLUMNS = [
   "CPF Used (with Accrued Interest)",
   "Indicative Equity",
   "Lead Source",
+  // New columns go at the end, so rows already in the sheet stay lined up.
+  "Ad Campaign",
 ];
 
 function doPost(e) {
@@ -94,6 +96,7 @@ function appendRow(lead) {
       lead["CPF Used (with Accrued Interest)"] || "",
       lead["Indicative Equity"] || "",
       lead.leadSource || "",
+      lead["Ad Campaign"] || "",
     ]);
   } finally {
     lock.releaseLock();
@@ -117,6 +120,9 @@ function getSheet() {
     sheet.setFrozenRows(1);
     sheet.setColumnWidth(1, 180);
     sheet.setColumnWidth(2, 160);
+  } else if (sheet.getLastColumn() < COLUMNS.length) {
+    // A sheet created before a column was added: label the new one.
+    sheet.getRange(1, 1, 1, COLUMNS.length).setValues([COLUMNS]);
   }
 
   return sheet;
